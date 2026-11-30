@@ -4,6 +4,24 @@ const invitation = $('#invitation');
 const toast = $('#toast');
 let toastTimer;
 function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
+async function copyInvitationLink(){
+  const url=window.location.href;
+  if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);return}
+  const field=document.createElement('textarea');
+  field.value=url;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';
+  document.body.append(field);field.select();
+  const copied=document.execCommand('copy');field.remove();
+  if(!copied)throw new Error('Copy failed');
+}
+$('#shareInvitation').addEventListener('click',async()=>{
+  const shareData={title:'Bharath & Anju',text:'With the blessings of our families, we invite you to celebrate with us.',url:window.location.href};
+  if(navigator.share){
+    try{await navigator.share(shareData);return}
+    catch(error){if(error.name==='AbortError')return}
+  }
+  try{await copyInvitationLink();showToast('Invitation link copied')}
+  catch{showToast('Could not share the link. Please copy it from your browser address bar.')}
+});
 // Calm falling petals on the cover.
 const field=$('.petal-field');
 for(let i=0;i<18;i++){const petal=document.createElement('i');petal.className='petal';petal.style.setProperty('--left',`${Math.random()*100}%`);petal.style.setProperty('--duration',`${8+Math.random()*10}s`);petal.style.setProperty('--delay',`${-Math.random()*16}s`);petal.style.setProperty('--drift',`${Math.random()*100-50}px`);field.append(petal)}
