@@ -75,7 +75,7 @@ const events={
   reception:{title:'Wedding Reception — Bharath & Anju',location:'Vijay Function Hall, Bypass, Ramachandrapuram',map:'https://maps.app.goo.gl/4ZYpSXMx5iFLn5Xq5?g_st=aw',start:'20261222T063000Z',end:'20261222T093000Z',description:'Lunch from 12:00 PM.'}
 };
 function attachCalendarLink(link,key){
-  const event=events[key],calendarUrl=new URL('https://calendar.google.com/calendar/r/eventedit');
+  const event=events[key],calendarUrl=new URL('https://calendar.google.com/calendar/render');
   calendarUrl.searchParams.set('action','TEMPLATE');
   calendarUrl.searchParams.set('text',event.title);
   calendarUrl.searchParams.set('dates',`${event.start}/${event.end}`);
@@ -83,14 +83,7 @@ function attachCalendarLink(link,key){
   calendarUrl.searchParams.set('etz','Asia/Kolkata');
   calendarUrl.searchParams.set('details',`${event.description}\nDirections: ${event.map}`);
   calendarUrl.searchParams.set('location',event.location);
-  if(/Android/i.test(navigator.userAgent)){
-    const description=`${event.description}\nDirections: ${event.map}`;
-    const toEpochMillis=value=>{const [,year,month,day,hour,minute,second]=value.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);return Date.UTC(+year,+month-1,+day,+hour,+minute,+second)};
-    const beginTime=toEpochMillis(event.start),endTime=toEpochMillis(event.end);
-    link.href=`intent://com.android.calendar/events#Intent;scheme=content;action=android.intent.action.INSERT;category=android.intent.category.BROWSABLE;type=vnd.android.cursor.dir/event;S.title=${encodeURIComponent(event.title)};S.description=${encodeURIComponent(description)};S.eventLocation=${encodeURIComponent(event.location)};l.beginTime=${beginTime};l.endTime=${endTime};S.browser_fallback_url=${encodeURIComponent(calendarUrl.toString())};end`;
-  }else{
-    link.href=calendarUrl.toString();
-  }
+  link.href=calendarUrl.toString();
   link.target='_blank';
   link.rel='noopener';
 }
