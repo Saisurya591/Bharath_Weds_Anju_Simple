@@ -69,19 +69,23 @@ function dateFor(type){return type==='wedding'?new Date(2026,11,18,4,38):new Dat
 function updateCountdowns(){const now=new Date();$$('[data-countdown]').forEach(el=>{let ms=dateFor(el.dataset.countdown)-now;if(ms<=0){el.textContent=ms>-86400000?'Celebrating together today!':'With love, from Bharath & Anju';return}const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);el.textContent=`${d} days · ${h} hours · ${m} minutes · ${s} seconds`})}
 updateCountdowns();setInterval(updateCountdowns,1000);
 const events={
-  wedding:{title:'Wedding Ceremony — Bharath & Anju',location:'Sunrise Convention, Arasavilli, Srikakulam',map:'https://maps.app.goo.gl/bgYaWX1FJCEPomQTA?g_st=aw',start:'20261217T230800Z',end:'20261218T000800Z',description:'Muhurtham at 4:38 AM. Early morning Saturday. Dinner from 7:00 PM.'},
-  reception:{title:'Wedding Reception — Bharath & Anju',location:'Vijay Function Hall, Bypass, Ramachandrapuram',map:'https://maps.app.goo.gl/4ZYpSXMx5iFLn5Xq5?g_st=aw',start:'20261222T063000Z',end:'20261222T093000Z',description:'Lunch from 12:00 PM.'}
+  wedding:{title:'Wedding Ceremony — Bharath & Anju',location:'Sunrise Convention, Arasavilli, Srikakulam',map:'https://maps.app.goo.gl/bgYaWX1FJCEPomQTA?g_st=aw',start:'20261218T043800',end:'20261218T053800',description:'Muhurtham at 4:38 AM. Early morning Saturday. Dinner from 7:00 PM.'},
+  reception:{title:'Wedding Reception — Bharath & Anju',location:'Vijay Function Hall, Bypass, Ramachandrapuram',map:'https://maps.app.goo.gl/4ZYpSXMx5iFLn5Xq5?g_st=aw',start:'20261222T120000',end:'20261222T150000',description:'Lunch from 12:00 PM.'}
 };
-function escapeIcs(value){return value.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
-function attachCalendarFile(link,key){
-  const event=events[key],stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bharath and Anju//Wedding Invitation//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${key}-202612${key==='wedding'?'18':'22'}@bharath-and-anju` ,`DTSTAMP:${stamp}`,`DTSTART:${event.start}`,`DTEND:${event.end}`,`SUMMARY:${escapeIcs(event.title)}`,`LOCATION:${escapeIcs(event.location)}`,`DESCRIPTION:${escapeIcs(`${event.description}\nDirections: ${event.map}`)}`,`URL:${event.map}`,'END:VEVENT','END:VCALENDAR'];
-  const file=new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
-  link.href=URL.createObjectURL(file);
-  link.download=`${key}-bharath-anju.ics`;
+function attachCalendarLink(link,key){
+  const event=events[key],calendarUrl=new URL('https://calendar.google.com/calendar/r/eventedit');
+  calendarUrl.searchParams.set('action','TEMPLATE');
+  calendarUrl.searchParams.set('text',event.title);
+  calendarUrl.searchParams.set('dates',`${event.start}/${event.end}`);
+  calendarUrl.searchParams.set('ctz','Asia/Kolkata');
+  calendarUrl.searchParams.set('details',`${event.description}\nDirections: ${event.map}`);
+  calendarUrl.searchParams.set('location',event.location);
+  link.href=calendarUrl.toString();
+  link.target='_blank';
+  link.rel='noopener';
 }
-$$('[data-calendar-link]').forEach(link=>attachCalendarFile(link,link.dataset.calendarLink));
-$$('[data-calendar-event]').forEach(link=>attachCalendarFile(link,link.dataset.calendarEvent));
+$$('[data-calendar-link]').forEach(link=>attachCalendarLink(link,link.dataset.calendarLink));
+$$('[data-calendar-event]').forEach(link=>attachCalendarLink(link,link.dataset.calendarEvent));
 if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   const eventObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');eventObserver.unobserve(entry.target)}}),{threshold:.12});
   $$('.event-section').forEach(section=>{section.classList.add('motion-ready');eventObserver.observe(section)});
