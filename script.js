@@ -83,7 +83,14 @@ function attachCalendarLink(link,key){
   calendarUrl.searchParams.set('etz','Asia/Kolkata');
   calendarUrl.searchParams.set('details',`${event.description}\nDirections: ${event.map}`);
   calendarUrl.searchParams.set('location',event.location);
-  link.href=calendarUrl.toString();
+  if(/Android/i.test(navigator.userAgent)){
+    const description=`${event.description}\nDirections: ${event.map}`;
+    const toEpochMillis=value=>{const [,year,month,day,hour,minute,second]=value.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);return Date.UTC(+year,+month-1,+day,+hour,+minute,+second)};
+    const beginTime=toEpochMillis(event.start),endTime=toEpochMillis(event.end);
+    link.href=`intent://com.android.calendar/events#Intent;scheme=content;action=android.intent.action.INSERT;category=android.intent.category.BROWSABLE;type=vnd.android.cursor.dir/event;S.title=${encodeURIComponent(event.title)};S.description=${encodeURIComponent(description)};S.eventLocation=${encodeURIComponent(event.location)};l.beginTime=${beginTime};l.endTime=${endTime};S.browser_fallback_url=${encodeURIComponent(calendarUrl.toString())};end`;
+  }else{
+    link.href=calendarUrl.toString();
+  }
   link.target='_blank';
   link.rel='noopener';
 }
