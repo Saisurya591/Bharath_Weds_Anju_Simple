@@ -7,6 +7,8 @@ function showToast(message){toast.textContent=message;toast.classList.add('show'
 // Calm falling petals on the cover.
 const field=$('.petal-field');
 for(let i=0;i<18;i++){const petal=document.createElement('i');petal.className='petal';petal.style.setProperty('--left',`${Math.random()*100}%`);petal.style.setProperty('--duration',`${8+Math.random()*10}s`);petal.style.setProperty('--delay',`${-Math.random()*16}s`);petal.style.setProperty('--drift',`${Math.random()*100-50}px`);field.append(petal)}
+const invitationPetalField=$('.invitation-petal-field');
+for(let i=0;i<14;i++){const petal=document.createElement('i');petal.style.setProperty('--left',`${Math.random()*100}%`);petal.style.setProperty('--duration',`${16+Math.random()*12}s`);petal.style.setProperty('--delay',`${-Math.random()*26}s`);petal.style.setProperty('--drift',`${Math.random()*60-30}px`);invitationPetalField.append(petal)}
 const audio=$('#weddingAudio'), soundButton=$('#soundButton');
 function updateSoundButton(isPlaying){
   soundButton.classList.toggle('playing',isPlaying);
@@ -39,7 +41,7 @@ const monthNames=['January','February','March','April','May','June','July','Augu
 function buildCalendar(container,marked){const year=2026,month=11,first=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate();container.innerHTML=`<div class="calendar-title">December 2026</div><div class="calendar-grid">${['S','M','T','W','T','F','S'].map(d=>`<span class="day">${d}</span>`).join('')}${Array.from({length:first},()=>'<span></span>').join('')}${Array.from({length:days},(_,i)=>`<span class="${i+1===marked?'marked':''}">${i+1}</span>`).join('')}</div>`}
 $$('[data-calendar]').forEach(el=>buildCalendar(el,el.dataset.calendar==='wedding'?18:22));
 function dateFor(type){return type==='wedding'?new Date(2026,11,18,4,38):new Date(2026,11,22,12,0)}
-function updateCountdowns(){const now=new Date();$$('[data-countdown]').forEach(el=>{let ms=dateFor(el.dataset.countdown)-now;if(ms<=0){el.textContent=ms>-86400000?'Celebrating together today!':'With love, from Bharath & Anju';return}const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);el.textContent=`${d} days · ${h} hours · ${m} minutes · ${s} seconds to go`})}
+function updateCountdowns(){const now=new Date();$$('[data-countdown]').forEach(el=>{let ms=dateFor(el.dataset.countdown)-now;if(ms<=0){el.textContent=ms>-86400000?'Celebrating together today!':'With love, from Bharath & Anju';return}const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);el.textContent=`${d} days · ${h} hours · ${m} minutes · ${s} seconds`})}
 updateCountdowns();setInterval(updateCountdowns,1000);
 function icsDate(type){return type==='wedding'?'20261218T043800':'20261222T120000'}
 const events={

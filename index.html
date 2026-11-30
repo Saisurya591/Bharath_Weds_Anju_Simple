@@ -12,7 +12,7 @@
       content="Bharath and Anju invite you to celebrate their wedding and reception in December 2026."
     />
     <title>Bharath & Anju — Wedding Invitation</title>
-    <link rel="stylesheet" href="style.css?v=wet-background-1" />
+    <link rel="stylesheet" href="style.css?v=calendar-bottom-padding-2" />
   </head>
   <body>
     <main>
@@ -52,6 +52,7 @@
       </section>
 
       <div class="invitation" id="invitation">
+        <div class="invitation-petal-field" aria-hidden="true"></div>
         <button
           class="sound-button"
           id="soundButton"
@@ -144,7 +145,8 @@
             <div>
               <small>Wedding ceremony</small
               ><span class="date-label">Friday</span><b>18</b
-              ><small>December 2026</small><small>4:38 in the morning</small>
+              ><small>December 2026</small><small>4:38 AM</small
+              ><small>Early Morning Saturday</small>
             </div>
             <div class="pair-rule"></div>
             <div>
@@ -191,24 +193,18 @@
               <span>Friday</span><strong>18</strong><small>December 2026</small>
             </div>
             <div class="detail-lines">
-              <p><small>Muhurtham</small><b>4:38 AM</b></p>
-              <p><small>Dinner</small><b>From 7:00 PM</b></p>
+              <p><small>Muhurtham</small><b>4:38 AM</b><span class="detail-note">Early morning Saturday</span></p>
+              <p><small>Dinner</small><b class="dinner-time">Friday from 7:00 PM</b></p>
             </div>
           </div>
           <p class="countdown" data-countdown="wedding">
             Counting down to our day…
           </p>
           <div class="calendar" data-calendar="wedding"></div>
-          <a class="calendar-link" data-calendar-link="wedding" href="#"
-            >Add to calendar</a
-          >
-          <a
-            class="map-link"
-            href="https://maps.app.goo.gl/bgYaWX1FJCEPomQTA?g_st=aw"
-            target="_blank"
-            rel="noreferrer"
-            >Get directions ↗</a
-          >
+          <div class="event-actions">
+            <a class="calendar-link" data-calendar-link="wedding" href="#">Add to calendar</a>
+            <a class="map-link" href="https://maps.app.goo.gl/bgYaWX1FJCEPomQTA?g_st=aw" target="_blank" rel="noreferrer">Get directions ↗</a>
+          </div>
         </section>
 
         <section class="event-section reception section-frame" id="reception">
@@ -236,16 +232,10 @@
             Counting down to our day…
           </p>
           <div class="calendar" data-calendar="reception"></div>
-          <a class="calendar-link" data-calendar-link="reception" href="#"
-            >Add to calendar</a
-          >
-          <a
-            class="map-link"
-            href="https://maps.app.goo.gl/4ZYpSXMx5iFLn5Xq5?g_st=aw"
-            target="_blank"
-            rel="noreferrer"
-            >Get directions ↗</a
-          >
+          <div class="event-actions">
+            <a class="calendar-link" data-calendar-link="reception" href="#">Add to calendar</a>
+            <a class="map-link" href="https://maps.app.goo.gl/4ZYpSXMx5iFLn5Xq5?g_st=aw" target="_blank" rel="noreferrer">Get directions ↗</a>
+          </div>
         </section>
 
         <footer class="footer section-frame">
@@ -265,6 +255,6 @@
     </main>
     <div class="petal-burst" aria-hidden="true"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="script.js?v=opening-reveal-2"></script>
+    <script src="script.js?v=cta-countdown-1"></script>
   </body>
 </html>

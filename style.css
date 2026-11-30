@@ -1,5 +1,5 @@
 :root {
-  --wine: #69090a;
+  --wine: #56070b;
   --wine-deep: #520506;
   --wine-soft: #8a1716;
   --gold: #f6cb78;
@@ -20,7 +20,7 @@ body {
   background-color: var(--wine);
   background-image:
     radial-gradient(ellipse at 28% 12%, rgb(255 225 190 / 7%), transparent 44%),
-    linear-gradient(rgb(18 0 2 / 18%), rgb(18 0 2 / 18%)),
+    linear-gradient(rgb(18 0 2 / 24%), rgb(18 0 2 / 24%)),
     url("assests/background-texture.webp");
   background-position: center top, center top, center top;
   background-size: 100% 100%, 100% 100%, min(100%, 900px) auto;
@@ -203,7 +203,7 @@ button { font: inherit; }
   background-color: var(--wine);
   background-image:
     radial-gradient(ellipse at 28% 12%, rgb(255 225 190 / 7%), transparent 44%),
-    linear-gradient(rgb(18 0 2 / 18%), rgb(18 0 2 / 18%)),
+    linear-gradient(rgb(18 0 2 / 24%), rgb(18 0 2 / 24%)),
     url("assests/background-texture.webp");
   background-position: center top, center top, center top;
   background-size: 100% 100%, 100% 100%, 100% auto;
@@ -331,21 +331,21 @@ button { font: inherit; }
 /* Ceremony and family names */
 .ceremony {
   isolation: isolate;
-  padding-top: 60px;
-  padding-bottom: 58px;
-  background: linear-gradient(180deg, rgb(89 5 6 / 20%), transparent);
+  padding-top: 72px;
+  padding-bottom: 72px;
+  background: linear-gradient(180deg, rgb(38 0 2 / 28%), rgb(25 0 2 / 18%));
 }
 .ceremony-pillar {
   position: absolute;
   z-index: 0;
-  top: 40%;
+  top: 44%;
   width: auto;
-  height: clamp(225px, 66vw, 340px);
-  opacity: .95;
+  height: clamp(190px, 54vw, 280px);
+  opacity: .4;
   pointer-events: none;
 }
-.ceremony-pillar-left { left: -50px; transform: scaleX(-1); }
-.ceremony-pillar-right { right: -50px; }
+.ceremony-pillar-left { left: -38px; transform: scaleX(-1); }
+.ceremony-pillar-right { right: -38px; }
 .ceremony > :not(.ceremony-pillar) { position: relative; z-index: 1; }
 .section-heading {
   display: flex;
@@ -368,30 +368,32 @@ button { font: inherit; }
   grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
   align-items: center;
   gap: 6px;
-  max-width: 440px;
-  margin: 0 auto 22px;
+  max-width: 430px;
+  margin: 0 auto 30px;
 }
-.family-row p { margin: 0; font-size: 15px; line-height: 1.25; }
+.family-row p { margin: 0; color: #fff0d2; font-size: 16px; line-height: 1.45; }
 .family-row small {
   display: block;
   margin-bottom: 5px;
-  color: #dbb478;
-  font-size: 10px;
+  color: #f0d5a3;
+  font-size: 11px;
   letter-spacing: .08em;
 }
 .family-row strong { font-weight: 500; }
 .family-row img { width: 20px; margin: auto; opacity: .8; }
 .announcement {
-  color: #dcb879;
-  font-size: 11px;
-  letter-spacing: .19em;
-  line-height: 1.6;
+  max-width: 300px;
+  margin: 0 auto 16px;
+  color: #ead2a6;
+  font-size: 12px;
+  letter-spacing: .14em;
+  line-height: 1.8;
   text-transform: uppercase;
 }
 .ceremony-names {
-  margin: 15px;
-  color: #f6d389;
-  font-size: 40px;
+  margin: 18px 15px 22px;
+  color: #ffe0a0;
+  font-size: clamp(34px, 9vw, 38px);
   line-height: 1.05;
 }
 .ceremony-names span { font: 22px var(--script-font); }
@@ -399,15 +401,15 @@ button { font: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  max-width: 380px;
-  margin: 22px auto 0;
+  gap: 24px;
+  max-width: 400px;
+  margin: 28px auto 0;
 }
 .date-pair > div:not(.pair-rule) { display: grid; justify-items: center; }
-.date-pair small { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-.date-pair b { color: #f4cf88; font: 52px var(--display-font); line-height: 1.1; }
-.date-label { color: #dfa942; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-.pair-rule { width: 1px; height: 80px; background: linear-gradient(transparent, #c78b3d, transparent); }
+.date-pair small { color: #f4e6c9; font-size: 11px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
+.date-pair b { color: #ffda8c; font: 48px var(--display-font); line-height: 1.1; }
+.date-label { color: #f0c879; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.pair-rule { width: 1px; height: 96px; background: linear-gradient(transparent, #d2aa68, transparent); }
 
 /* Gallery */
 .gallery { padding-top: 50px; padding-bottom: 58px; }
@@ -442,62 +444,77 @@ button { font: inherit; }
 /* Wedding and reception */
 .event-section {
   isolation: isolate;
-  padding-top: 46px;
-  padding-bottom: 70px;
+  padding-top: 56px;
+  padding-bottom: 82px;
   border-top: 1px solid rgb(231 180 87 / 16%);
 }
 .event-flower {
   position: absolute;
   z-index: 0;
-  top: 20%;
-  width: clamp(74px, 22vw, 120px);
+  top: 24%;
+  width: clamp(58px, 17vw, 92px);
   height: auto;
-  opacity: .88;
+  opacity: .4;
   pointer-events: none;
 }
 .event-flower-left { left: 0; transform: scaleX(-1); }
 .event-flower-right { right: 0; }
 .event-section > :not(.event-flower) { position: relative; z-index: 1; }
-.event-section .section-heading { margin-bottom: 18px; }
+.event-section .section-heading { margin-bottom: 28px; }
 .event-intro {
-  margin: 0 0 5px;
-  color: #e6c695;
-  font-size: 12px;
-  letter-spacing: .11em;
+  margin: 0 0 9px;
+  color: #f2dfbf;
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }
-.event-section h3 { margin: 4px 0; color: #f6d18a; font: 400 29px var(--display-font); }
-.venue { margin: 0 0 22px; font-size: 16px; }
+.event-section h3 { margin: 7px 0 9px; color: #ffe0a0; font: 400 30px var(--display-font); }
+.venue { margin: 0 0 26px; color: #f7e6c5; font-size: 17px; line-height: 1.4; }
 .event-details {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 21px;
-  max-width: 390px;
-  margin: 15px auto;
+  gap: 26px;
+  max-width: 410px;
+  margin: 20px auto 26px;
 }
 .event-details > div:first-child { display: grid; text-align: center; }
-.event-details span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
-.event-details strong { color: #f4cb7b; font: 52px var(--display-font); line-height: 1.1; }
-.event-details small { font-size: 11px; }
-.detail-lines { padding-left: 19px; border-left: 1px solid #c49c61; text-align: left; }
-.detail-lines p { display: grid; gap: 3px; margin: 8px 0; }
-.detail-lines p small { color: #e2c58f; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-.detail-lines b { font-size: 18px; font-weight: 500; }
-.countdown { margin: 24px 0 18px; color: #f2d490; font-size: 13px; letter-spacing: .04em; }
+.event-details span { color: #f7e7c8; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.event-details strong { color: #ffda8c; font: 52px var(--display-font); line-height: 1.1; }
+.event-details small { color: #f3e2c3; font-size: 12px; }
+.detail-lines { padding-left: 22px; border-left: 1px solid #d0aa72; text-align: left; }
+.detail-lines p { display: grid; gap: 5px; margin: 10px 0; }
+.detail-lines p small { color: #f2dfbc; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.detail-lines b { color: #fff0d2; font-size: 19px; font-weight: 500; }
+.detail-lines .detail-note { color: #f2dfbc; font-size: 11px; line-height: 1.35; }
+.detail-lines .dinner-time { font-size: 16px; white-space: nowrap; }
+.countdown {
+  display: inline-block;
+  margin: 30px auto 24px;
+  padding: 10px 18px;
+  border-top: 1px solid rgb(246 203 120 / 72%);
+  border-bottom: 1px solid rgb(246 203 120 / 72%);
+  color: #fff0c9;
+  background: linear-gradient(90deg, transparent, rgb(42 0 3 / 34%), transparent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
 .calendar {
   position: relative;
   min-height: 225px;
   max-width: 460px;
   aspect-ratio: 1.28;
-  margin: 14px auto 10px;
-  padding: clamp(30px, 7vw, 44px) clamp(24px, 8vw, 40px) clamp(18px, 4vw, 24px);
+  margin: 20px auto 16px;
+  padding: clamp(30px, 7vw, 44px) clamp(24px, 8vw, 40px) clamp(34px, 6vw, 40px);
   background: url("assests/calendar-frame.webp") center / 100% 100% no-repeat;
 }
-.calendar-title { margin-bottom: 12px; color: #f6d187; font: 20px var(--display-font); }
-.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px 4px; font-size: 11px; }
-.calendar-grid span { display: grid; height: clamp(20px, 5.8vw, 27px); place-items: center; }
-.calendar-grid .day { color: #d3ad76; font-size: 9px; text-transform: uppercase; }
+.calendar-title { margin-bottom: 14px; color: #ffe1a0; font: 22px var(--display-font); }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px 4px; font-size: 12px; }
+.calendar-grid span { display: grid; height: clamp(22px, 5.8vw, 28px); place-items: center; }
+.calendar-grid .day { color: #f0d5a3; font-size: 10px; text-transform: uppercase; }
 .calendar-grid .marked {
   position: relative;
   justify-self: center;
@@ -520,31 +537,40 @@ button { font: inherit; }
   font-size: 9px;
   line-height: 1;
 }
+.event-actions {
+  display: flex;
+  width: min(100%, 420px);
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px auto 0;
+}
 .calendar-link,
 .map-link {
   display: flex;
-  width: fit-content;
-  min-width: 190px;
+  flex: 1 1 0;
+  min-width: 0;
   align-items: center;
   justify-content: center;
-  margin: 14px auto 0;
-  padding: 12px 20px;
-  border: 1px solid #f6cb78;
+  margin: 0;
+  padding: 12px 8px;
+  border: 0;
   border-radius: 999px;
-  color: #5e0b0d;
-  background: linear-gradient(180deg, #f9e5b4, #e9bb62);
-  box-shadow: 0 4px 14px rgb(24 0 0 / 28%), inset 0 1px rgb(255 255 255 / 58%);
-  font-size: 15px;
+  color: #541014;
+  background: linear-gradient(145deg, #f0dcae, #d8b977);
+  box-shadow: 0 5px 16px rgb(20 0 0 / 28%), inset 0 1px rgb(255 250 225 / 55%);
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: .025em;
+  letter-spacing: .01em;
   text-decoration: none;
+  white-space: nowrap;
   transition: filter .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 .calendar-link:hover,
 .map-link:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.07);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgb(24 0 0 / 34%), inset 0 1px rgb(255 255 255 / 68%);
+  box-shadow: 0 7px 18px rgb(20 0 0 / 34%), inset 0 1px rgb(255 250 225 / 65%);
 }
 .calendar-link:focus-visible,
 .map-link:focus-visible {
@@ -552,6 +578,31 @@ button { font: inherit; }
   outline-offset: 3px;
 }
 .reception { background: linear-gradient(180deg, rgb(81 5 6 / 13%), rgb(56 2 3 / 13%)); }
+
+.invitation { isolation: isolate; }
+.invitation > section,
+.invitation > footer { z-index: 1; }
+.invitation-petal-field {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.invitation.revealed .invitation-petal-field { opacity: 1; }
+.invitation-petal-field i {
+  position: absolute;
+  top: -24px;
+  left: var(--left);
+  width: 8px;
+  height: 12px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(145deg, #f8dfad, #c9954d);
+  opacity: .28;
+  animation: petal-fall var(--duration) linear var(--delay) infinite;
+}
 
 /* Closing message and controls */
 .footer { padding: 54px 28px 76px; border-top: 1px solid rgb(227 188 113 / 20%); }
@@ -661,10 +712,10 @@ button { font: inherit; }
 @media (max-width: 600px) {
   .ceremony-pillar { height: clamp(270px, 76vw, 315px); }
   .calendar {
-    min-height: 310px;
+    min-height: 330px;
     aspect-ratio: 1.15;
     padding-top: clamp(48px, 13vw, 56px);
-    padding-bottom: clamp(38px, 10vw, 46px);
+    padding-bottom: clamp(64px, 17vw, 72px);
   }
 }
 
