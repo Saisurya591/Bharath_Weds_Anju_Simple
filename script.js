@@ -49,7 +49,7 @@ function startAutoScroll(){
   autoScrollFrame=requestAnimationFrame(step);
 }
 ['wheel','touchstart','pointerdown','keydown'].forEach(type=>window.addEventListener(type,stopAutoScroll,{passive:true}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAutoScroll()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAutoScroll();pauseMusicWhenAway()}});
 $('#openInvitation').addEventListener('click',()=>{
   playMusic();
   const burst=$('.petal-burst');burst.innerHTML='';burst.classList.add('active');
@@ -62,6 +62,8 @@ soundButton.addEventListener('click',()=>{
 });
 audio.addEventListener('play',()=>updateSoundButton(true));
 audio.addEventListener('pause',()=>updateSoundButton(false));
+function pauseMusicWhenAway(){if(!audio.paused){audio.pause();updateSoundButton(false)}}
+window.addEventListener('blur',pauseMusicWhenAway);
 const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function buildCalendar(container,marked){const year=2026,month=11,first=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate(),key=container.dataset.calendar;container.innerHTML=`<div class="calendar-title">December 2026</div><div class="calendar-grid">${['S','M','T','W','T','F','S'].map(d=>`<span class="day">${d}</span>`).join('')}${Array.from({length:first},()=>'<span></span>').join('')}${Array.from({length:days},(_,i)=>i+1===marked?`<a class="marked" data-calendar-event="${key}" href="#" aria-label="Add ${key==='wedding'?'wedding ceremony':'reception'} to calendar on December ${marked}, 2026">${i+1}</a>`:`<span>${i+1}</span>`).join('')}</div>`}
 $$('[data-calendar]').forEach(el=>buildCalendar(el,el.dataset.calendar==='wedding'?18:22));
