@@ -89,7 +89,7 @@ function dateFor(type){return type==='wedding'?new Date(2026,11,18,4,38):new Dat
 function updateCountdowns(){const now=new Date();$$('[data-countdown]').forEach(el=>{let ms=dateFor(el.dataset.countdown)-now;if(ms<=0){el.textContent=ms>-86400000?'Celebrating together today!':'With love, from Bharath & Anju';return}const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);el.textContent=`${d} days · ${h} hours · ${m} minutes · ${s} seconds`})}
 updateCountdowns();setInterval(updateCountdowns,1000);
 const events={
-  wedding:{title:'Wedding Dinner — Bharath & Anju',location:'Sunrise Convention, Arasavilli, Srikakulam',map:'https://share.google/gUK8QKyB8aXJPf7ho',start:'20261218T133000Z',end:'20261218T143000Z',description:'Wedding dinner on Friday, December 18 from 7:00 PM.'},
+  wedding:{title:'Wedding Dinner — Bharath & Anju',location:'Sunrise Convention, Arasavilli Road, Srikakulam',map:'https://share.google/gUK8QKyB8aXJPf7ho',start:'20261218T133000Z',end:'20261218T143000Z',description:'Wedding dinner on Friday, December 18 from 7:00 PM.'},
   reception:{title:'Wedding Reception — Bharath & Anju',location:'Vijay Function Hall, Bypass, Ramachandrapuram',map:'https://maps.app.goo.gl/4ZYpSXMx5iFLn5Xq5?g_st=aw',start:'20261222T063000Z',end:'20261222T093000Z',description:'Lunch from 12:00 PM.'}
 };
 function attachCalendarLink(link,key){
